@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: lite)" srcset="public/img/PromptPHP.png">
-  <img src="public/img/PromptPHP-dark.png" alt="PromptPHP logo">
+  <source media="(prefers-color-scheme: dark)" srcset="public/img/PromptPHP-dark.png">
+  <img src="public/img/PromptPHP.png" alt="PromptPHP logo">
 </picture>
 
 # PromptPHP
