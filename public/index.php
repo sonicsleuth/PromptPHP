@@ -112,6 +112,7 @@ define('LANGUAGE_PATH', $language_path);
 require_once '../app/config/redis.php';
 require_once '../app/config/rabbitmq.php';
 require_once '../app/config/aws.php';
+require_once '../app/config/gcp.php';
 require_once '../app/config/api.php';
 
 // Load core framework settings

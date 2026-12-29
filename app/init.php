@@ -8,7 +8,7 @@
  * - Add a new core class or plugin here. Do not add Controllers, Models, Views, or Helpers.
  */
 
-// COMPOSER LIBRARIES (used by the RabbitMQ and AWS S3 plugins, and available to your own code)
+// COMPOSER LIBRARIES (used by the RabbitMQ, AWS S3, and BigQuery plugins, and available to your own code)
 require_once '../vendor/autoload.php';
 
 // REQUIRED SERVICES
@@ -21,3 +21,4 @@ require_once 'core/plugins/Redis.php';      // Redis Cache
 require_once 'core/plugins/RabbitMQ.php';   // RabbitMQ Message Broker
 require_once 'core/plugins/AWS_S3.php';     // AWS S3 File Manager
 require_once 'core/plugins/Geocoder.php';   // US CENSUS Geocoder API
+require_once 'core/plugins/GCP_BigQuery.php'; // Google Cloud BigQuery

@@ -11,6 +11,7 @@ Read this file before you change anything in `/app/core/`. These files handle ev
 | `Model.php` | `Model` | Base class for Models. Runs database queries through PDO. |
 | `model_error.css` | None | Styles for the base Model's optional error display |
 | `plugins/AWS_S3.php` | `AWS_S3_Model` | Files in an AWS S3 bucket |
+| `plugins/GCP_BigQuery.php` | `GCP_BigQuery` | Queries in Google Cloud BigQuery, with the same methods as `Model` |
 | `plugins/Geocoder.php` | `Geocoder` | US address lookup, through the US Census service |
 | `plugins/RabbitMQ.php` | `RabbitMQ` | Messages, through a RabbitMQ server |
 | `plugins/Redis.php` | `RedisModel` | Cache, in a Redis server |
@@ -73,13 +74,14 @@ Read this file before you change anything in `/app/core/`. These files handle ev
 
 - Create a plugin with `new`, such as `new RedisModel()`. Do not use `$this->model()`, which looks only in `/app/models/`.
 - `/app/init.php` loads every plugin on every request. To turn one off, remove its line there and its config line in `/public/index.php`.
-- `RabbitMQ.php` and `AWS_S3.php` need the Composer libraries, which `/app/init.php` loads. If they are missing, run `docker compose exec php composer install`.
+- `RabbitMQ.php`, `AWS_S3.php`, and `GCP_BigQuery.php` need the Composer libraries, which `/app/init.php` loads. If they are missing, run `docker compose exec php composer install`.
 - Settings come from environment variables, read in `/app/config/`. Never write a password or key in a PHP file.
 - If a service is not available, the reason goes to the PHP error log (`docker compose logs php`), and:
 
 | Plugin | Result |
 | --- | --- |
 | `AWS_S3_Model` | Each method returns `false` |
+| `GCP_BigQuery` | Each method returns `false`. Incomplete settings or an unreadable key file throw a `DatabaseConnectionException` when you create it. |
 | `Geocoder` | Both methods return `false` |
 | `RabbitMQ` | Throws an exception when you create it. This one is not logged, so log it yourself. |
 | `RedisModel` | Throws a `RuntimeException` when you create it |

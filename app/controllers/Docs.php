@@ -137,6 +137,11 @@ class Docs extends Controller
         }
     }
 
+    public function gcp_bigquery(): void
+    {
+        $this->view('docs/gcp_bigquery');
+    }
+
     public function api(): void
     {
         $this->view('docs/api');

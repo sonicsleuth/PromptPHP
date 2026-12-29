@@ -6,7 +6,8 @@
     "ext-json": "*",
     "ext-curl": "*",
     "aws/aws-sdk-php": "^3.322",
-    "php-amqplib/php-amqplib": "^3.8"
+    "php-amqplib/php-amqplib": "^3.8",
+    "google/cloud-bigquery": "^1.40"
   },
   "config": {
     "platform": {

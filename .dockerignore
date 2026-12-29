@@ -58,6 +58,9 @@ fabric.properties
 # Ignore local ENVIRONMENT Vars.
 .env
 
+# Ignore Google Cloud key files.
+.gcp
+
 # Ignore the Composer /vendor directory
 /vendor
 

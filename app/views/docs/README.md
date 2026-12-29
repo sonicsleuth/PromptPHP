@@ -16,6 +16,7 @@ Each page is a PHP View: mostly HTML, plus calls to the View Helper. The `Docs` 
 | `redis.php` | `/docs/redis` | Redis Model | Summarized below |
 | `rabbitmq.php` | `/docs/rabbitmq` | RabbitMQ Model | Summarized below |
 | `aws_s3.php` | `/docs/aws_s3` | AWS S3 Model | Summarized below |
+| `gcp_bigquery.php` | `/docs/gcp_bigquery` | Google Cloud BigQuery Model | Summarized below |
 | `geocoder.php` | `/docs/geocoder` | US Census Geocoder API | Summarized below |
 
 ## index.php: Main Guide
@@ -167,6 +168,18 @@ The `users` examples in `index.php` use other columns, such as `name` and `dept`
 - `getFileTimestamp($key)` returns the last-modified date. `getFileSize($key)` returns the size in bytes.
 - On an error, every method returns `false` and writes the message to the PHP error log. Check for `=== false`.
 - Live example: `/docs/aws_s3_example`, in `Docs::aws_s3_example()`. It writes to the configured bucket and to `/public/img/`.
+
+## gcp_bigquery.php: Using Google Cloud BigQuery
+
+- Class: `GCP_BigQuery` in `/app/core/plugins/GCP_BigQuery.php`, loaded in `/app/init.php`. Create it with `new GCP_BigQuery()`, or write a Model with `class PageView extends GCP_BigQuery` and load that with `$this->model('PageView')`.
+- Settings: `GCP_PROJECT_ID`, `GCP_BIGQUERY_DATASET`, `GCP_BIGQUERY_LOCATION`, and `GCP_KEY_FILE`, read in `/app/config/gcp.php`. Set them in `.env`, and run `docker compose up -d` after a change. The service account key file goes in `/.gcp/`, which Git ignores. Never commit it or put it in `/public/`.
+- The methods and arguments match the base Model: `select()`, `selectOne()`, `selectExtended()`, `insert()`, `update()`, `delete()`, and `run()`. Placeholders are `:name` or `@name`. The SQL is GoogleSQL.
+- `insert()` returns the number of rows added, not an ID. Create the ID first, for example with `bin2hex(random_bytes(16))`. `update()` returns the number of rows that match.
+- In conditions and custom SQL, the PHP type sets the parameter type, so bind `5` and not `'5'` for a number column. For a list, use `IN UNNEST(:ids)` with an array.
+- `INT64`, `FLOAT64`, and `BOOL` are returned as PHP types. `NUMERIC` and `JSON` are text, and `TIMESTAMP` is text in UTC.
+- Statements are slow and can cost money. Name the columns you need, because `LIMIT` does not usually lower the cost. Use MySQL for data that every page needs.
+- On an error, every method returns `false` and writes the message to the PHP error log. Check for `=== false`. Incomplete settings or an unreadable key file throw a `DatabaseConnectionException` when you create it.
+- The page has no live example, so opening it does not contact Google.
 
 ## geocoder.php: Using the US Census Geocoder
 

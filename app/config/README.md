@@ -12,6 +12,7 @@ Read this file before you change a setting in `/app/config/`. The files in this 
 | `redis.php` | `REDIS_HOST`, `REDIS_PORT` | `/app/core/plugins/Redis.php` |
 | `rabbitmq.php` | `RABBITMQ_HOST`, `RABBITMQ_PORT`, `RABBITMQ_DEFAULT_USER`, `RABBITMQ_DEFAULT_PASS` | Controllers that use the RabbitMQ plugin |
 | `aws.php` | `AWS_BUCKET_NAME`, `AWS_REGION`, `AWS_VERSION`, `AWS_ACCESS_KEY`, `AWS_SECRET_KEY` | `/app/core/plugins/AWS_S3.php` |
+| `gcp.php` | `GCP_PROJECT_ID`, `GCP_BIGQUERY_DATASET`, `GCP_BIGQUERY_LOCATION`, `GCP_KEY_FILE` | `/app/core/plugins/GCP_BigQuery.php` |
 | `api.php` | `API_TOKEN_TEMPLATE` | `/app/controllers/api/ApiTemplate.php` |
 
 `/public/index.php` loads all of these on every request, before `/app/init.php`. A new file here does nothing until you add it there.
@@ -20,7 +21,8 @@ Read this file before you change a setting in `/app/config/`. The files in this 
 
 - `config.php` and `routes.php` contain their values directly. Edit the file, and the change takes effect on the next request.
 - The other files read environment variables from `$_ENV` and define them as constants. The `php` service in `/docker-compose.yml` sets those variables. Change a value there or in `.env`, not in the PHP file, and then run `docker compose up -d`.
-- The AWS, RabbitMQ, and API token values come from the `.env` file in the project root. Copy `.env-example` to create it. The database and Redis values are in `docker-compose.yml`.
+- The AWS, BigQuery, RabbitMQ, and API token values come from the `.env` file in the project root. Copy `.env-example` to create it. The database and Redis values are in `docker-compose.yml`.
+- `GCP_KEY_FILE` is the path of a Google key file inside the container, such as `/srv/app/.gcp/key.json`. Keep the file in `/.gcp/`, which Git ignores.
 - If `.env` has no `API_TOKEN_TEMPLATE`, the API template rejects every request. If it has no RabbitMQ values, the defaults in `docker-compose.yml` are used.
 
 **Security:** Never write a password, key, or token in a file in this folder, and never copy one into documentation, a log message, or a reply. The values in `docker-compose.yml` are samples for local development. Use different ones on a public site.

@@ -66,6 +66,7 @@
     <li><a href="/docs/redis">Redis, the In-Memory Cache</a></li>
     <li><a href="/docs/rabbitmq">RabbitMQ, the Message Broker</a></li>
     <li><a href="/docs/aws_s3">AWS S3 Object Storage Service</a></li>
+    <li><a href="/docs/gcp_bigquery">Google Cloud BigQuery, the Data Warehouse</a></li>
     <li><a href="/docs/geocoder">US Census Geocoder</a></li>
 </ul>
 
