@@ -1,6 +1,6 @@
 {
   "require": {
-    "phpmailer/phpmailer": "^6.6.5",
+    "phpmailer/phpmailer": "^7.5.1",
     "league/csv": "^9.8",
     "mtdowling/jmespath.php": "^2.8",
     "ext-json": "*",
