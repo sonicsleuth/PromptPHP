@@ -675,6 +675,10 @@ echo htmlspecialchars(print_r($logs, true));
 <h2>Using the AWS S3 Object Storage Service</h2>
 <p>Learn how to <a href="/docs/aws_s3">use the built-in AWS S3 Model</a>.</p>
 
+<a id="bigquery"></a>
+<h2>Using Google Cloud BigQuery</h2>
+<p>Learn how to <a href="/docs/gcp_bigquery">use the built-in BigQuery Model</a>.</p>
+
 <a id="geocoder"></a>
 <h2>Geolocation and Address Verification</h2>
 <p>Learn how to <a href="/docs/geocoder">use the built-in US Census Geocoder API</a>.</p>

@@ -33,6 +33,7 @@ PromptPHP adds the other half: a simple, predictable structure and clear documen
 - **Redis** (Model plugin): an interface to a Redis in-memory data store, with a Redis server included.
 - **RabbitMQ** (Model plugin): an interface to the RabbitMQ message broker, with a sample server included.
 - **AWS S3** (Model plugin): an interface for managing objects on AWS S3.
+- **Google Cloud BigQuery** (Model plugin): an interface for querying and changing data in BigQuery, with the same methods as the base Model.
 - **Geocoder** (Model): a wrapper for the US Census Geocoder API that verifies addresses and returns their geolocation.
 - **Debugger** (Helper): a utility for debugging your code.
 - **Documentation** for each of the features above.
@@ -44,6 +45,7 @@ Composer installs these PHP packages, which are listed in `composer.json`. Any p
 | Package | What it does | Used by | Can you remove it? |
 | --- | --- | --- | --- |
 | `aws/aws-sdk-php` | Connects to Amazon Web Services | AWS S3 plugin (`/app/core/plugins/AWS_S3.php`) | Yes, if you do not use the AWS S3 plugin |
+| `google/cloud-bigquery` | Connects to Google Cloud BigQuery | BigQuery plugin (`/app/core/plugins/GCP_BigQuery.php`) | Yes, if you do not use the BigQuery plugin |
 | `php-amqplib/php-amqplib` | Sends and receives RabbitMQ messages | RabbitMQ plugin (`/app/core/plugins/RabbitMQ.php`) | Yes, if you do not use the RabbitMQ plugin |
 | `mtdowling/jmespath.php` | Searches and extracts values from JSON data | AWS SDK; not used directly by the framework | Not while the AWS SDK is installed, because the SDK requires it |
 | `league/csv` | Reads and writes CSV files | Not used by the framework | Yes |

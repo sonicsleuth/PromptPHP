@@ -14,7 +14,7 @@ Before you change a file, read the README of its folder. It has the rules, examp
 | Use shared functions, or load styles and scripts | `app/helpers/README.md` |
 | Change a setting or a URL route | `app/config/README.md` |
 | Change translated words or languages | `app/languages/README.md` |
-| Use Redis, RabbitMQ, AWS S3, or the Geocoder | `app/core/README.md` and `app/views/docs/README.md` |
+| Use Redis, RabbitMQ, AWS S3, BigQuery, or the Geocoder | `app/core/README.md` and `app/views/docs/README.md` |
 | Change how the application starts (`public/index.php`, `app/init.php`) | `app/README.md` |
 | Change the framework itself | `app/core/README.md` |
 | Change a documentation page | `app/views/docs/README.md` |

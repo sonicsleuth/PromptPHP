@@ -46,6 +46,12 @@ services:
       AWS_ACCESS_KEY: ${AWS_ACCESS_KEY:-your_aws_access_key}
       AWS_SECRET_KEY: ${AWS_SECRET_KEY:-your_aws_secret_key}
 
+      # Google Cloud BigQuery settings (loaded from the .env file; empty until you use the BigQuery plugin)
+      GCP_PROJECT_ID: ${GCP_PROJECT_ID:-}
+      GCP_BIGQUERY_DATASET: ${GCP_BIGQUERY_DATASET:-}
+      GCP_BIGQUERY_LOCATION: ${GCP_BIGQUERY_LOCATION:-}
+      GCP_KEY_FILE: ${GCP_KEY_FILE:-}
+
       # RabbitMQ settings (loaded from the .env file; the value after ":-" is used if a setting is missing)
       RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
       RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
