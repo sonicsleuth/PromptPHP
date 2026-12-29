@@ -37,6 +37,23 @@ PromptPHP adds the other half: a simple, predictable structure and clear documen
 - **Debugger** (Helper): a utility for debugging your code.
 - **Documentation** for each of the features above.
 
+### Composer Packages
+
+Composer installs these PHP packages, which are listed in `composer.json`. Any package not used by the framework is there for your own code.
+
+| Package | What it does | Used by | Can you remove it? |
+| --- | --- | --- | --- |
+| `aws/aws-sdk-php` | Connects to Amazon Web Services | AWS S3 plugin (`/app/core/plugins/AWS_S3.php`) | Yes, if you do not use the AWS S3 plugin |
+| `php-amqplib/php-amqplib` | Sends and receives RabbitMQ messages | RabbitMQ plugin (`/app/core/plugins/RabbitMQ.php`) | Yes, if you do not use the RabbitMQ plugin |
+| `mtdowling/jmespath.php` | Searches and extracts values from JSON data | AWS SDK; not used directly by the framework | Not while the AWS SDK is installed, because the SDK requires it |
+| `league/csv` | Reads and writes CSV files | Not used by the framework | Yes |
+| `phpmailer/phpmailer` | Sends email | Not used by the framework | Yes |
+
+`composer.json` also requires two PHP extensions: `ext-curl`, which the Geocoder uses, and `ext-json`, which the API template and the AWS SDK use. Keep both.
+
+- **To add a package:** run `docker compose exec php composer require vendor/package`, then add it to this table.
+- **To remove a package:** check that your own code does not use it, run `docker compose exec php composer remove vendor/package`, then remove it from this table. If a plugin used it, turn off the plugin as described in `/app/README.md`.
+
 ## Documentation
 
 This documentation is written for both developers and AI agents. Unless stated otherwise, every path that begins with `/app/` or `/public/` is relative to the root of this project.

@@ -32,6 +32,13 @@ Run these in the project root.
 
 There are no automated tests. Check a change by opening the pages it affects.
 
+## Composer Packages
+
+The "Composer Packages" table in the root `README.md` lists each package, what uses it, and whether it can be removed.
+
+- Before you add a package, check that table for one that already does the job.
+- When you add or remove a package, update that table in the same change.
+
 ## Always
 
 - Build new features in `app/controllers/`, `app/models/`, and `app/views/`. Change `app/core/` only when the task requires it.
